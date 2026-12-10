@@ -6,6 +6,11 @@ them into Claude. Claude pulls the context a request needs before it writes,
 answers in your voice, improves a prompt with your profile, searches what you
 said in earlier chats, and saves the notes you choose.
 
+**Another AI model writes improved prompts.** When you ask Claude to improve a
+prompt, NjectAI passes your prompt to Claude Haiku, a model made by Anthropic,
+run through OpenRouter, and that model writes the improved prompt. Details in
+[Which AI model writes the answer](#which-ai-model-writes-the-answer).
+
 ## What's inside
 
 - **The NjectAI connector**, the remote MCP server at
@@ -41,9 +46,23 @@ The server answers with your own profile data, memory and improved prompts.
 Claude never saves whole conversations through this plugin, and it changes the
 memory recording setting only when you ask.
 
-Behind that server, NjectAI uses two service providers for this: MidBrain,
-which stores and searches your memory, and AI model providers, which improve
-your prompts. The skill itself sends nothing anywhere else.
+The skill itself sends nothing anywhere else. Behind the server, NjectAI uses
+two service providers: MidBrain, which stores and searches your memory, and
+OpenRouter, which runs the AI model below.
+
+## Which AI model writes the answer
+
+One NjectAI tool writes new text: **improve a prompt**. For it, NjectAI passes
+your prompt, with the profile context it needs, to another AI model. That model
+writes the improved prompt, and Claude shows it to you.
+
+- **Model:** Claude Haiku, made by Anthropic.
+- **Run by:** OpenRouter ([openrouter.ai](https://openrouter.ai)). NjectAI's
+  server sends the request to OpenRouter, which passes it to a host of that
+  model and returns its answer.
+
+The other tools write no new text: they return your own saved profiles, context
+and memory, or save what you choose.
 
 How NjectAI handles your data: [Privacy Policy](https://nject.ai/privacy-policy)
 and [Terms of Service](https://nject.ai/terms-of-service).
