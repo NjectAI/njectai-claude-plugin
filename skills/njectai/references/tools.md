@@ -1,23 +1,22 @@
 # NjectAI tools reference
 
-Every tool of the NjectAI MCP server (`https://api.nject.ai/api/mcp`), with its arguments, results and limits.
+Every tool of the NjectAI MCP server, with its arguments, results and limits.
 
 ## Contents
 
-- [Shared rules](#shared-rules)
-- [start_context_session](#start_context_session)
-- [list_context_profiles](#list_context_profiles)
-- [get_context_profile](#get_context_profile)
-- [select_context_profile](#select_context_profile)
-- [get_inject_context](#get_inject_context)
-- [search_memory](#search_memory)
-- [enhance](#enhance)
-- [record_episodic_memory](#record_episodic_memory)
-- [get_memory_capture_settings](#get_memory_capture_settings)
-- [set_memory_capture_settings](#set_memory_capture_settings)
-- [show_profile_dashboard](#show_profile_dashboard)
-- [Error format](#error-format)
-
+- Shared rules
+- start_context_session
+- list_context_profiles
+- get_context_profile
+- select_context_profile
+- get_inject_context
+- search_memory
+- enhance
+- record_episodic_memory
+- get_memory_capture_settings
+- set_memory_capture_settings
+- show_profile_dashboard
+- Error format
 ## Shared rules
 
 **Session fields.** Several tools return the session state:
@@ -116,7 +115,7 @@ Returns:
 - `profile`: `profile_id`, `name`, `type`, `label`, `status`, `template_key`, `answers` (the interview answers by label), `created_at`, `updated_at`
 - `context_preview`: the answers as readable text
 - `attachments[]`: `file_name`, `description`, `summary`, `status` (and an internal `id`)
-- `links[]`: `url`, `type`, `title`, `domain`, `description`, `status` (and an internal `id`)
+- `links[]`: the link's address, `type`, `title`, `domain`, `description`, `status` (and an internal `id`)
 - `readiness`: `selectable`, `reason`, and the same source counts as the list
 
 Files and links come back as summaries. The full text reaches you through `get_inject_context` and `search_memory`.
@@ -154,7 +153,7 @@ Returns the saved context that fits a request: profile answers, summaries, knowl
 Returns:
 
 - `context`: the text to use as reference data. An empty string means nothing saved matched
-- `sources[]`: what went into it. Each has `type`, `scope` (`personal` or `profile`), `title`, `truncated`, and sometimes `url` or an internal `id`. Types: `profile_answers`, `profile_summary`, `profile_knowledge`, `profile_memory`, `personal_summary`, `personal_memory`, `link`, `file`
+- `sources[]`: what went into it. Each has `type`, `scope` (`personal` or `profile`), `title`, `truncated`, and sometimes an address or an internal `id`. Types: `profile_answers`, `profile_summary`, `profile_knowledge`, `profile_memory`, `personal_summary`, `personal_memory`, `link`, `file`
 - `truncated`: `true` when the context was cut to fit `max_chars`
 - `warnings[]`: a source was cut, a source was temporarily unavailable, or nothing was found
 - Attribution: `resolved_profile_id`, `context_policy`, `session_id`, `selection_version`, `turn_id`, `context_status`

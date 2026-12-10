@@ -4,18 +4,17 @@ Worked examples for the subtler requests. `SKILL.md` holds the rules: these show
 
 ## Contents
 
-1. [Write something in the user's voice](#1-write-something-in-the-users-voice)
-2. [Research with a Search profile](#2-research-with-a-search-profile)
-3. [Image prompts with an Image profile](#3-image-prompts-with-an-image-profile)
-4. [The selected profile does not fit the task](#4-the-selected-profile-does-not-fit-the-task)
-5. [Draw on everything NjectAI knows](#5-draw-on-everything-njectai-knows)
-6. [Recall something from earlier chats](#6-recall-something-from-earlier-chats)
-7. [Improve a prompt, then run it](#7-improve-a-prompt-then-run-it)
-8. [Save notes](#8-save-notes)
-9. [Recording questions](#9-recording-questions)
-10. [One profile per client](#10-one-profile-per-client)
-11. [Coding agents and long tasks](#11-coding-agents-and-long-tasks)
-
+1. Write something in the user's voice
+2. Research with a Search profile
+3. Image prompts with an Image profile
+4. The selected profile does not fit the task
+5. Draw on everything NjectAI knows
+6. Recall something from earlier chats
+7. Improve a prompt, then run it
+8. Save notes
+9. Recording questions
+10. One profile per client
+11. Coding and long tasks
 ## 1. Write something in the user's voice
 
 "Write a LinkedIn post about our launch." This is the first NjectAI request of the conversation.
@@ -85,7 +84,7 @@ To keep that policy for the rest of the conversation, call `select_context_profi
 2. If that misses, try one other phrasing ("price change", the product's name), or the selected profile when a file or a saved note could hold the answer: the same call without `profile_id`.
 3. Keep the results whose dates fall in the period the user named. The tool has no date filter.
 4. Report what you found with its date: "On 3 October you settled on annual billing with a monthly option." When memories disagree, lead with the newest and mention the earlier one.
-5. If nothing turns up after three searches, say so: "I found nothing about that in your NjectAI memory." Mention that memory holds chats from the time the NjectAI extension was installed and switched on.
+5. If nothing turns up after three searches, say so: "I found nothing about that in your NjectAI memory." Mention that memory holds chats from the time the NjectAI extension was added and switched on.
 
 ## 7. Improve a prompt, then run it
 
@@ -142,7 +141,7 @@ The note keeps the user's meaning and adds the name and the year that keep it cl
 
 **"Record all my chats from now on."**
 
-Explain that the connector sees only what you send it in a tool call, so other chats are outside its view. This answer needs no tool call, and nothing gets saved. Offer to save specific notes whenever they ask, and point to the Chrome extension for automatic saving on supported sites: https://nject.ai/docs/memory
+Explain that the connector sees only what you send it in a tool call, so other chats are outside its view. This answer needs no tool call, and nothing gets saved. Offer to save specific notes whenever they ask, and point to the Chrome extension for automatic saving on supported sites (the Memory guide in the Docs section)
 
 ## 10. One profile per client
 
@@ -155,11 +154,11 @@ Agencies and freelancers often keep a profile for each client.
 - For a one-off question about another client, use a one-call override and leave the conversation's profile alone.
 - When the request does not say which client, ask.
 
-## 11. Coding agents and long tasks
+## 11. Coding and long tasks
 
-In an editor or a terminal agent, NjectAI helps with the parts of the work that speak for the user: a README in their voice, release notes for their audience, product copy, a pitch.
+In a code editor or a terminal, NjectAI helps with the parts of the work that speak for the user: project docs in their voice, release notes for their audience, product copy, a pitch.
 
 - Open the session when such a task appears. Routine code work needs none of it.
-- Fetch once per task and pass what is relevant to any helper agents you start. Each of them opening its own session would cost quota and could land on a different profile.
+- Fetch once per task and carry what is relevant into each step of it. Opening a new session for each step would cost quota and could land on a different profile.
 - Keep the user's private context out of source files, commit messages and logs unless the task is to write it there.
 - Build the session's `client_request_id` from the host's conversation or thread ID when there is one. After a context reset, `start_context_session` with that value returns the same session. If the value is lost too, start a new session, check which profile it selected, and restore any choice the user made for this conversation.
