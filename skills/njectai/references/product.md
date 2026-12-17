@@ -49,7 +49,7 @@ Autocomplete belongs to the extension alone. It suggests the rest of a prompt wh
 
 ## Profiles
 
-A context profile is the saved background for one kind of work. The user builds it with a short interview on the website, or asks an assistant to make one from a conversation. It can hold files, links and single facts.
+A context profile is the saved background for one kind of work. The user builds it with a short interview on the website, or asks an assistant to make one from a conversation. Files, links and single facts can be part of it.
 
 | Kind | Made for | What its answers hold |
 | --- | --- | --- |
@@ -81,8 +81,8 @@ Consequences for your work:
 - Chats live in personal memory. To find something the user said in an earlier chat, search personal memory.
 - A profile learns lasting facts from its files and links. To teach a profile something durable, add it as a fact or a file with `update_context_profile`, or let the user add a file on the dashboard.
 - The extension saves chats on the AI sites it supports, in Chrome on a computer. Chats already on screen before it was switched on, and chats in desktop or phone apps, are outside its reach.
-- The connector changes memory only when you call a tool that saves: `record_episodic_memory`, `update_memory`, `create_context_profile` or `update_context_profile`. You call them when the user asks.
 - A corrected or forgotten memory stops coming up in every AI tool the user connects, because they share one memory.
+- The connector changes memory only when you call a tool that saves: `record_episodic_memory`, `update_memory`, `create_context_profile` or `update_context_profile`. Use them when the user asks.
 
 Guide: Memory, in the Docs section.
 

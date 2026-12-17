@@ -38,7 +38,7 @@ Every tool of the NjectAI MCP server, with its arguments, results and limits.
 
 **Two different `client_request_id` arguments.** On `start_context_session` it identifies the conversation's session: one value per conversation, sent again to get the same session back. On `get_inject_context` and `enhance` it is an optional retry key for that single request. Never send the session's value there. Leaving it out is the simple choice.
 
-**Profiles go by name.** A `profile` argument takes the name that `list_context_profiles` shows. Capital letters and extra spaces make no difference. Every name in the list is unique: a profile without a name shows its kind, and a name used twice gets a number, as in "Social Posts (2)". A name that matches nothing fails with `PROFILE_NOT_FOUND`, and the message lists the names the user has. Results also carry numeric profile IDs, kept for older clients. You never need them.
+**Profiles go by name.** A `profile` argument takes the name that `list_context_profiles` shows. Differences in capital letters and extra spaces do not matter. Every name in the list is unique: a profile without a name shows its kind, and a name used twice gets a number, as in "Social Posts (2)". A name that matches nothing fails with `PROFILE_NOT_FOUND`, and the message lists the names the user has. Results also carry numeric profile IDs, kept for older clients, which you never need.
 
 **Context policies.**
 
@@ -122,7 +122,7 @@ Returns:
 - `links[]`: the link's address, `type`, `title`, `domain`, `description`, `status`
 - `readiness`: `selectable`, `reason`, and the same source counts as the list
 
-`answers` uses the field names that `create_context_profile` takes. Two more can appear: `company_link` and `notes` (the user's own notes). Both are set on NjectAI's website.
+`answers` uses the field names that `create_context_profile` takes. The company's link and the user's own notes can appear there too. Both are set on NjectAI's website.
 
 Files and links come back as summaries, and facts saved as memory blocks are not listed. All of that reaches you through `get_inject_context` and `search_memory`.
 
@@ -216,11 +216,11 @@ Returns `suggestion` (the rewritten prompt), the attribution fields and `warning
 
 ## create_context_profile
 
-Makes a new profile from what the user told you. Call it when the user asks for one.
+Makes a new profile from what the user told you. Use it when the user asks for one.
 
 | Argument | Required | Notes |
 | --- | --- | --- |
-| `name` | Yes | One to four words, at most 40 characters. It has to differ from the names the user already has |
+| `name` | Yes | One to four words, at most 40 characters, and different from the names the user already has |
 | `type` | Yes | `text` for writing, `search` for research, `image` for image prompts |
 | `answers` | Yes | The interview answers, below |
 | `files` | No | Up to 10 documents to keep whole |
@@ -248,13 +248,13 @@ Returns `profile` (its name), `type`, `status`, `files_saved[]` (the file names)
 Notes:
 
 - The new profile is not selected. Offer to use it here, then call `select_context_profile`.
-- What you send is stored as it is. No AI model rewrites it.
+- What you send is stored as it is: no AI model rewrites it.
 - Links cannot be added through this tool. A link the user mentioned can go into a memory block as a fact. For NjectAI to read the page, they add it in the interview on NjectAI's website.
 - The profile is saved before its files and memory blocks. If the call fails halfway and a retry says the name already exists, the profile is there: look at it with `get_context_profile` and add what is missing with `update_context_profile`.
 
 ## update_context_profile
 
-Changes one of the user's profiles. Call `get_context_profile` first, so you send only what changes.
+Changes one of the user's profiles. Use `get_context_profile` first, so you send only what changes.
 
 | Argument | Required | Notes |
 | --- | --- | --- |
@@ -268,7 +268,7 @@ Send at least one of `name`, `answers`, `files` and `memories`. The limits and t
 
 Notes:
 
-- The tool adds and replaces. It removes nothing: the user removes files and deletes profiles on the dashboard.
+- The tool adds and replaces, and removes nothing: the user removes files and deletes profiles on the dashboard.
 - To correct a fact in the profile's memory, use `update_memory`. Adding a second version leaves both in place.
 - A profile's kind cannot change. For another kind of work, make a new profile.
 - The name and the answers are applied before the files and memory blocks. After a failed update, read the profile again before you retry.
@@ -288,9 +288,9 @@ Saves a note to the user's long-term memory. Call it only for content the user e
 | `session_id` | No | Tags the note with the session's selected profile, and adds a `user` note to that profile's own memory. Without it, the note goes to personal memory alone |
 | `mode` | Pass it | Always `explicit` for a save the user asked for |
 
-This tool takes `session_id` without `expected_version`, and it has no profile argument: the profile always comes from the session. To put a fact in another profile, add it there as a memory block with `update_context_profile`.
+This tool takes `session_id` without `expected_version`, and it has no profile argument: the profile always comes from the session. When a fact belongs in another profile, add it there as a memory block with `update_context_profile`.
 
-One call carries at most 300,000 characters across its events. Split a larger save into several calls.
+A single call carries at most 300,000 characters across its events. Split a larger save into several calls.
 
 Returns:
 
@@ -303,7 +303,7 @@ Statuses:
 
 | Status | Meaning |
 | --- | --- |
-| `saved` | NjectAI has it. It becomes searchable within moments |
+| `saved` | NjectAI has it, and it becomes searchable within moments |
 | `partial` | Only part of the text was accepted. Tell the user, and offer to send it again in smaller pieces |
 | `duplicate` | The same text was saved in the last few minutes |
 | `dropped` | Memory could not take it right now. When every event is dropped, the call fails with `UPSTREAM_UNAVAILABLE` |
@@ -315,7 +315,7 @@ A session that is still `awaiting_selection` saves to personal memory.
 
 ## update_memory
 
-Replaces one saved memory with a corrected one, or forgets it. Call it when the user says a memory is wrong, out of date or unwanted.
+Replaces one saved memory with a corrected one, or forgets it. Use it when the user says a memory is wrong, out of date or unwanted.
 
 | Argument | Required | Notes |
 | --- | --- | --- |
@@ -334,7 +334,7 @@ Notes:
 - **The whole memory is replaced**, including the words you did not quote. Write `new_text` to stand alone, with everything that still holds. When a result ends with an ellipsis, you see only its start: replacing it drops the rest, so offer to save the right fact as a note instead.
 - **The quote has to match one memory.** When several hold it, the call fails with `VALIDATION_ERROR` and lists up to three of them: quote more of the right one. When none holds it, the call fails with `NOT_FOUND` and lists the closest ones.
 - The old memory stops coming up in search and in context. A profile summary written earlier can mention it until NjectAI rebuilds it.
-- Keep a profile's interview out of this tool. It is one memory that begins "Text profile interview", "Image profile interview" or "Search profile interview", and replacing it would hide every answer. Change answers with `update_context_profile`.
+- Keep a profile's interview out of this tool. The interview is one memory that begins "Text profile interview", "Image profile interview" or "Search profile interview", and replacing it would hide every answer. Change answers with `update_context_profile`.
 - Some clients mark this call as one that changes or removes data, and ask the user to approve it.
 
 ## get_memory_capture_settings
@@ -375,7 +375,7 @@ A failed call has `isError: true`, a readable message, and a JSON object. Its on
 - `message`: what went wrong, such as "The session selection changed (now version 3). Re-read the current state and retry with the new expected_version."
 - `retryable`: `true` for `RATE_LIMITED` and `UPSTREAM_UNAVAILABLE`
 - `retry_after_ms`: present on `RATE_LIMITED`
-- `current_state`: present on `SELECTION_CONFLICT` and `SELECTION_REQUIRED`. It holds `session_id`, `selected_profile`, `selection_version`, `context_policy`, `state` and `expires_at`
+- `current_state`: present on `SELECTION_CONFLICT` and `SELECTION_REQUIRED`, with `session_id`, `selected_profile`, `selection_version`, `context_policy`, `state` and `expires_at`
 - `candidates`: present when `update_memory` could not settle on one memory. It holds the start of up to three
 - `request_id`: identifies the call for NjectAI support
 

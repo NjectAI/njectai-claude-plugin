@@ -76,9 +76,9 @@ writes the improved prompt, and Claude shows it to you.
   server sends the request to OpenRouter, which passes it to a host of that
   model and returns its answer.
 
-The other tools write no new text: they return your own saved profiles, context
-and memory, or save what you choose. Profiles, notes and corrections are stored
-as Claude sends them.
+The other tools write no new text: profiles, notes and corrections are stored as
+Claude sends them. These tools return your own saved profiles, context
+and memory, or save what you choose.
 
 How NjectAI handles your data: [Privacy Policy](https://nject.ai/privacy-policy)
 and [Terms of Service](https://nject.ai/terms-of-service).

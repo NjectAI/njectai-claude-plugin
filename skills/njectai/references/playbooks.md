@@ -13,10 +13,10 @@ Worked examples for the subtler requests. `SKILL.md` holds the rules: these show
 7. Improve a prompt, then run it
 8. Save notes
 9. Correct or forget a memory
-10. Build a profile from this conversation
+10. Make a profile from this conversation
 11. Add to a profile, or fix it
 12. Recording questions
-13. One profile per client
+13. A profile per client
 14. Coding and long tasks
 
 ## 1. Write something in the user's voice
@@ -115,7 +115,7 @@ The note keeps the user's meaning and adds the name and the year that keep it cl
 
 **Another profile.** The note goes to the session's selected profile. If the user names a different one, add it there as a memory block: `update_context_profile` with `{ "profile": "Acme Emails", "memories": [{ "content": (the fact) }] }`. The conversation keeps its own profile.
 
-**"Save this whole conversation."** Propose the handful of points worth keeping as a short list, and save the ones the user confirms, each as a `user` event when it restates what they said or decided. If they still want the full conversation, send the messages in order with their roles, 20 events per call, and tell them how much went in.
+**The whole conversation.** "Can you save this whole conversation?" Propose the handful of points worth keeping as a short list, and save the ones the user confirms, each as a `user` event when it restates what they said or decided. If they still want the full conversation, send the messages in order with their roles, 20 events per call, and tell them how much went in.
 
 **Something sensitive.** If it looks like a password, a key, or a card or ID number, say that memory resurfaces in later prompts across their AI tools, and save only after they confirm.
 
@@ -131,13 +131,13 @@ The note keeps the user's meaning and adds the name and the year that keep it cl
    - `expected_version`: `V`
 3. Say what changed: "Corrected in your NjectAI memory: Project Cedar now launches on 10 December 2026."
 
-**Something to forget.** "Forget what I said about the Birch account." Search personal memory for it. When several memories mention Birch, show them in short and ask which ones go. Then make one `update_memory` call for each, with `"new_text": ""` and the same `"profile": null` as the search. Confirm: "Done. Those two no longer come up in search or in your context." Someone who wants the data erased for good finds the steps in the Privacy and data guide on NjectAI's website.
+**Something to forget.** "Forget what I said about the Birch account." Find it in personal memory first. When several memories mention Birch, show them in short and ask which ones go. Then make one `update_memory` call for each, with `"new_text": ""` and the same `"profile": null` as the search. Confirm: "Done. Those two no longer come up in search or in your context." Someone who wants the data erased for good finds the steps in the Privacy and data guide on NjectAI's website.
 
-**A wrong interview answer.** "My role is wrong, I'm the CEO now." That is an answer in the profile, so change it there: `update_context_profile` with `{ "profile": "Brand Voice", "answers": { "role": "CEO" } }`.
+**A wrong interview answer.** "Change my role, I'm the CEO now." That is an answer in the profile, so change it there: `update_context_profile` with `{ "profile": "Brand Voice", "answers": { "role": "CEO" } }`.
 
-**You notice the contradiction.** The user writes that the team is twelve people, and the saved context says nine. Work with what they just told you and ask once: "Your NjectAI memory still says nine people. Should I correct it?" Make the call on a yes.
+**You notice the contradiction.** The user writes that the team is twelve people, and the saved context says nine. Go with what they just told you and ask once: "Your NjectAI memory still says nine people. Should I correct it?" Make the call on a yes.
 
-## 10. Build a profile from this conversation
+## 10. Make a profile from this conversation
 
 "Make a NjectAI profile from this." The conversation planned a monthly investor update. The user pasted last month's update, described the readers and set a few rules.
 
@@ -192,7 +192,7 @@ A single fact goes in as a memory block. A fact that replaces an older one is a 
 
 Explain that the connector sees only what you send it in a tool call, so other chats are outside its view. This answer needs no tool call, and nothing gets saved. Offer to save specific notes whenever they ask, and point to the Chrome extension for automatic saving on supported sites (the Memory guide in the Docs section).
 
-## 13. One profile per client
+## 13. A profile per client
 
 Agencies and freelancers often keep a profile for each client.
 

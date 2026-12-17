@@ -49,7 +49,7 @@ The connection was granted without the permission this tool needs. The message n
 
 Read the message: this code has three meanings.
 
-**The tool needs an active NjectAI plan.** The message says a subscription is required. It applies to `get_inject_context`, `search_memory`, `enhance`, `create_context_profile`, `update_context_profile`, `record_episodic_memory` and `update_memory`. A trial counts as active.
+**The tool needs an active NjectAI plan.** The message says a subscription is required. This applies to `get_inject_context`, `search_memory`, `enhance`, `create_context_profile`, `update_context_profile`, `record_episodic_memory` and `update_memory`. A trial counts as active.
 
 Do the task anyway, from what the user gave you, and tell them once:
 
@@ -57,7 +57,7 @@ Do the task anyway, from what the user gave you, and tell them once:
 
 For the rest of the conversation, leave those seven tools alone and skip the notice, unless the user says their plan is active now. The tools that list and select profiles and show the dashboard keep working, so you can still show the user what they have.
 
-When the user asked for a new profile, they can still make it with the interview on NjectAI's website. It is kept there and becomes usable once the plan starts.
+When the user asked for a new profile, they can still make it with the interview on NjectAI's website, where it is kept and becomes usable once the plan starts.
 
 **The account holds as many profiles as it can.** The message names the limit. Offer to add this to a profile they have, or ask them to delete one they no longer need on the dashboard.
 
@@ -71,7 +71,7 @@ The profile exists and is waiting for the plan to start. Profiles made before a 
 
 ### `PROFILE_NOT_FOUND`
 
-No profile has that name. It may have been renamed or deleted, or the user used a short form. The message lists the names they have: when one is plainly the one they meant, use it. Otherwise ask.
+No profile has that name. The profile may have been renamed or deleted, or the user used a short form. The message lists the names they have: when one is plainly the one they meant, use it. Otherwise ask.
 
 When the session's own profile is gone, the session calls keep failing until a new selection is made. Ask, then call `select_context_profile`.
 
@@ -105,7 +105,7 @@ The message says which argument is wrong. Common causes:
 | A `client_request_id` reused for a different request | Generate a new one, or leave it out |
 | A `client_request_id` shorter than 8 characters or with other characters | Use a UUID |
 | A new profile with a name that is taken | Choose another name. If you just tried to create it, look at it first with `get_context_profile`: it may be yours, saved without its files |
-| A profile without a required answer, or with an answer of another kind | Fix `answers` as the message says. `tools.md` lists the answers of each kind |
+| A profile without a required answer, or with an answer of another kind | Fix `answers` as the message says (`tools.md` lists the answers of each kind) |
 | Too many files in one profile | Put single facts in memory blocks, or ask the user to remove a file on the dashboard |
 | `update_memory`: several memories contain the quote | Quote more of the right one. If the list leaves it open, ask the user |
 | `update_memory`: the new text is the same as the old | Nothing to change. Tell the user what the memory says |

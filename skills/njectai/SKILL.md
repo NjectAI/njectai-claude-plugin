@@ -38,7 +38,7 @@ Names below are the bare tool names. Each client adds its own prefix, so match o
 
 Some of these are marked as writes because they store something: a profile, a note, or only which profile a reply used. A client may ask the user to approve them. That is expected.
 
-**Profiles go by name.** Pass `profile` the way `list_context_profiles` shows it. Capital letters and extra spaces make no difference. Every name is unique: when two profiles share one, the second gets a number, as in "Social Posts (2)". Results still carry numeric profile IDs for older clients. Ignore them.
+**Profiles go by name.** Pass `profile` the way `list_context_profiles` shows it. Differences in capital letters and extra spaces do not matter. Every name is unique: when two profiles share one, the second gets a number, as in "Social Posts (2)". Results still carry numeric profile IDs for older clients. Ignore them.
 
 If the tools are missing, the connector is not connected. `references/troubleshooting.md` has the setup steps.
 
@@ -95,7 +95,7 @@ Fetch again when the topic changes. Follow-up edits to the same draft can reuse 
 - **Mirror the writing sample.** When a Text profile includes a sample of the user's writing, match its rhythm and vocabulary.
 - **Leave gaps visible.** When a needed fact is absent (a price, a date, a name), leave a clearly marked slot such as `[launch date]` and list the slots after the draft. Context that says nothing about a point gives you no license to fill it in.
 - **Check `truncated` and `warnings`.** If the context was cut and the task needs more, call again with a narrower `input` or a larger `max_chars`. If a source was temporarily unavailable, tell the user their answer is missing it.
-- **Look up what is missing.** One call returns a selection of what is saved. When the task needs a particular fact or document that the context lacks, look for it with `search_memory`.
+- **Look up what is missing.** Each call returns a selection of what is saved. When the task needs a particular fact or document that the context lacks, look for it with `search_memory`.
 - **Empty context is an answer too.** Say that nothing saved matched, work from what the user gave you, and offer to add the missing facts to the profile.
 
 ### 5. Keep the version current
@@ -151,7 +151,7 @@ A draft too long for the tool is refused with an invalid-arguments error. Offer 
 
 ## Adding to what NjectAI knows
 
-Four tools write to the user's account. Call them when the user asks, and say in one line what was saved.
+Four tools write to the user's account. Use them when the user asks, and say in one line what was saved.
 
 | The user says | Call |
 | --- | --- |
@@ -160,7 +160,7 @@ Four tools write to the user's account. Call them when the user asks, and say in
 | "Make a profile from this", "interview me and set it up" | `create_context_profile` |
 | "Add this to my Acme profile", "rename it", "my role changed" | `update_context_profile` |
 
-Whatever you save comes back in later prompts, in every AI tool they use. Save what the user said or shared in this conversation and wants to keep. Leave out your own guesses and private details about other people. If something looks like a secret (a password, an API key, a card or ID number), point out that memory resurfaces in later prompts and confirm before saving.
+Whatever you save comes back in later prompts, in every AI tool they use. Keep to what the user said or shared in this conversation and wants saved. Leave out your own guesses and private details about other people. If something looks like a secret (a password, an API key, a card or ID number), point out that memory resurfaces in later prompts and confirm before saving.
 
 ### A note
 
@@ -197,7 +197,7 @@ Call `create_context_profile` when the user asks for a profile. When they want t
 
 Sort what they told you:
 
-- **`name`**: the job in one to four words, 40 characters at most, such as "Investor Updates". It has to differ from every name in `list_context_profiles`.
+- **`name`**: the job in one to four words, 40 characters at most, such as "Investor Updates", and different from every name in `list_context_profiles`.
 - **`type`**: `text` for writing, `search` for research, `image` for image prompts.
 - **`answers`**: short interview answers. Every kind needs `goal`. A `text` profile also needs `area` (the field, or the part of life) and `used_for` (`work` or `personal`). The tools reference lists the others. Send only the fields of that kind.
 - **`files`**: documents worth keeping whole, as text: a brief, brand guidelines, a passage that shows how the user writes.
@@ -211,8 +211,8 @@ If NjectAI answers that the account can hold no more profiles, offer to add this
 
 ### A change to a profile
 
-1. Call `get_context_profile` to see what it holds.
-2. Call `update_context_profile` with its name and only what changes. An answer you send replaces that answer and leaves the rest. Files and memory blocks are added to what is there.
+1. See what it holds with `get_context_profile`.
+2. Send `update_context_profile` its name and only what changes. An answer you send replaces that answer and leaves the rest. Files and memory blocks are added to what is there.
 3. After a rename, use the new name in your next calls.
 
 When a new fact replaces one the profile's memory already holds, correct the old one with `update_memory`. Two versions side by side confuse every later answer.
@@ -237,7 +237,7 @@ Errors come back as text plus a JSON object with a `code` and a `retryable` flag
 | `SESSION_NOT_FOUND` | Call `start_context_session` again with the same `client_request_id`, then check which profile is selected |
 | `PROFILE_NOT_FOUND` | No profile has that name. The message lists the names the user has: use the one they meant, or ask |
 | `PROFILE_UNAVAILABLE` | The profile waits for the plan to start. Ask for another choice |
-| `ACCESS_REQUIRED` | Read the message. A subscription is needed: continue without saved context, tell the user once, and point to the Pro page of NjectAI's website. No room for another profile, or a template profile: see "A new profile" and "A change to a profile" |
+| `ACCESS_REQUIRED` | Read the message. A subscription is needed: continue without saved context, tell the user once, and point to the Pro page of NjectAI's website. The account has no room for another profile, or the profile is a template: see "A new profile" and "A change to a profile" |
 | `RATE_LIMITED` | Wait `retry_after_ms` and retry once if the wait is a few seconds. Otherwise ask the user to try again in a little while |
 | `UPSTREAM_UNAVAILABLE` | Retry once after a moment. If it fails again, continue without NjectAI and say what the answer is missing |
 | `AUTH_REQUIRED`, `INSUFFICIENT_SCOPE` | Ask the user to reconnect the NjectAI connector |
