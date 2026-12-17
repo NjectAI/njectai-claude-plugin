@@ -95,7 +95,7 @@ To keep that policy for the rest of the conversation, call `select_context_profi
 "Improve this prompt: write a promo email for our weekend sale."
 
 1. `enhance` with `{ "text": "write a promo email for our weekend sale", "session_id": S, "expected_version": V }`.
-2. Show the suggestion in full, in a quote or code block, under a line such as "Here is the improved prompt, built on your Brand Voice profile:".
+2. Show the suggestion in full, set apart as a quote, under a line such as "Here is the improved prompt, built on your Brand Voice profile:".
 3. Close with the options: "Use it here, take it to another tool, adjust it, or keep your original?"
 4. If they say to run it here, treat the accepted prompt as their request. Ask for the value of any slot in it, such as `[discount terms]`, then write the result. The suggestion already carries the profile's context, so a separate `get_inject_context` call is rarely needed.
 
@@ -103,16 +103,7 @@ If they take it elsewhere or keep the original, you are done.
 
 ## 8. Save notes
 
-**A fact.** "Remember that our launch moved to 3 December."
-
-```text
-record_episodic_memory
-{
-  "mode": "explicit",
-  "session_id": S,
-  "events": [{ "role": "user", "content": "The Project Cedar launch moved to 3 December 2026." }]
-}
-```
+**A fact.** "Remember that our launch moved to 3 December." `record_episodic_memory` with `{ "mode": "explicit", "session_id": S, "events": [{ "role": "user", "content": "The Project Cedar launch moved to 3 December 2026." }] }`.
 
 The note keeps the user's meaning and adds the name and the year that keep it clear later. Confirm with the status: "Saved to your NjectAI memory under Brand Voice: 'The Project Cedar launch moved to 3 December 2026.'"
 
@@ -133,18 +124,11 @@ The note keeps the user's meaning and adds the name and the year that keep it cl
 **A fact that changed.** "That's out of date. We launch on 10 December now."
 
 1. The old date came from a `search_memory` result in the selected profile: "The Project Cedar launch moved to 3 December 2026. Dana runs the launch email." Had it come from anywhere else, search for it first.
-2. Replace it, and carry over the part that still holds:
-
-```text
-update_memory
-{
-  "old_text": "The Project Cedar launch moved to 3 December 2026.",
-  "new_text": "The Project Cedar launch moved to 10 December 2026. Dana runs the launch email.",
-  "session_id": S,
-  "expected_version": V
-}
-```
-
+2. Replace it, and carry over the part that still holds. `update_memory` with:
+   - `old_text`: `"The Project Cedar launch moved to 3 December 2026."`
+   - `new_text`: `"The Project Cedar launch moved to 10 December 2026. Dana runs the launch email."`
+   - `session_id`: `S`
+   - `expected_version`: `V`
 3. Say what changed: "Corrected in your NjectAI memory: Project Cedar now launches on 10 December 2026."
 
 **Something to forget.** "Forget what I said about the Birch account." Search personal memory for it. When several memories mention Birch, show them in short and ask which ones go. Then make one `update_memory` call for each, with `"new_text": ""` and the same `"profile": null` as the search. Confirm: "Done. Those two no longer come up in search or in your context." Someone who wants the data erased for good finds the steps in the Privacy and data guide on NjectAI's website.
@@ -159,33 +143,12 @@ update_memory
 
 1. `list_context_profiles`: nothing for this work yet, and the name "Investor Updates" is open.
 2. The conversation answers everything the profile needs, so there is nothing to ask. Had the field or the purpose been unclear, ask that one thing.
-3. Create it:
-
-```text
-create_context_profile
-{
-  "name": "Investor Updates",
-  "type": "text",
-  "answers": {
-    "goal": "Monthly investor updates",
-    "used_for": "work",
-    "area": "B2B SaaS",
-    "role": "Founder"
-  },
-  "files": [
-    {
-      "name": "November update",
-      "content": (the update the user pasted, whole),
-      "summary": "A past investor update in the user's own words. Shows the structure and the tone."
-    }
-  ],
-  "memories": [
-    { "topic": "audience", "content": "The investor updates go to 14 angel investors who know the product well." },
-    { "topic": "tone", "content": "Investor updates open with the number that got worse, then say what is being done about it." }
-  ]
-}
-```
-
+3. Create it. `create_context_profile` with:
+   - `name`: `"Investor Updates"`
+   - `type`: `"text"`
+   - `answers`: `{ "goal": "Monthly investor updates", "used_for": "work", "area": "B2B SaaS", "role": "Founder" }`
+   - `files`, a list of one: `{ "name": "November update", "content": (the update the user pasted, whole), "summary": "A past investor update in the user's own words. Shows the structure and the tone." }`
+   - `memories`, a list of two: `{ "topic": "audience", "content": "The investor updates go to 14 angel investors who know the product well." }` and `{ "topic": "tone", "content": "Investor updates open with the number that got worse, then say what is being done about it." }`
 4. Report, and offer to use it: "Created Investor Updates, a Text profile: 4 answers, 1 file and 2 facts. Want me to use it in this chat?" On a yes, `select_context_profile` with `{ "profile": "Investor Updates", "session_id": S, "expected_version": V, "update_account_default": false }`. Keep the new `V`.
 
 What stayed out: the edits to today's draft, the suggestions of yours the user did not take up, and a remark about one investor's private life.
@@ -201,23 +164,10 @@ What stayed out: the edits to today's draft, the suggestions of yours the user d
 "Add the new brand guidelines to my Acme profile, and call it Acme Marketing."
 
 1. `get_context_profile` with `{ "profile": "Acme" }`. It already holds a file named "Brand guidelines 2025".
-2. `update_context_profile` with the profile's current name, the new name and the new file:
-
-```text
-update_context_profile
-{
-  "profile": "Acme",
-  "name": "Acme Marketing",
-  "files": [
-    {
-      "name": "Brand guidelines 2026",
-      "content": (the guidelines the user pasted, whole),
-      "summary": "Acme's brand rules for 2026: voice, words to avoid, colors."
-    }
-  ]
-}
-```
-
+2. Send the profile's current name, the new name and the new file. `update_context_profile` with:
+   - `profile`: `"Acme"`
+   - `name`: `"Acme Marketing"`
+   - `files`, a list of one: `{ "name": "Brand guidelines 2026", "content": (the guidelines the user pasted, whole), "summary": "Acme's brand rules for 2026: voice, words to avoid, colors." }`
 3. Say what changed and what is left for them: "Acme is now called Acme Marketing and has the 2026 guidelines. The 2025 file is still in it. Remove that one on your NjectAI dashboard, so the two don't mix."
 4. Use the new name from here on.
 

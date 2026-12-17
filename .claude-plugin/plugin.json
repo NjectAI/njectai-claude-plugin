@@ -1,7 +1,7 @@
 {
   "name": "njectai",
   "displayName": "NjectAI",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Your NjectAI context profiles and memory in Claude: pull your saved context before writing, write in your voice, improve a prompt, search what you said before, build a profile from a chat, and save or correct the notes you choose. Improved prompts are written by another AI model, Anthropic's Claude Haiku, run through OpenRouter.",
   "author": {
     "name": "NjectAI",

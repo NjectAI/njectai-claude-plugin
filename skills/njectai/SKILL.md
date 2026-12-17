@@ -4,7 +4,7 @@ description: "Work with the user's NjectAI context profiles and long-term memory
 compatibility: "Needs the NjectAI connector that comes with this plugin, connected and signed in, and a NjectAI account. The context, memory, enhance and profile editing tools need an active NjectAI plan."
 metadata:
   author: NjectAI
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # NjectAI

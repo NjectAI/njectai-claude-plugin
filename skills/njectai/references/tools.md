@@ -369,31 +369,13 @@ A change the user makes inside the card raises the session's `selection_version`
 
 ## Error format
 
-A failed call has `isError: true`, a readable message, and a JSON block:
-
-```json
-{
-  "error": {
-    "code": "SELECTION_CONFLICT",
-    "message": "The session selection changed (now version 3). Re-read the current state and retry with the new expected_version.",
-    "current_state": {
-      "session_id": "...",
-      "selected_profile": "Brand Voice",
-      "selection_version": 3,
-      "context_policy": "profile_only",
-      "state": "active",
-      "expires_at": "..."
-    },
-    "retryable": false,
-    "request_id": "..."
-  }
-}
-```
+A failed call has `isError: true`, a readable message, and a JSON object. Its one key, `error`, holds:
 
 - `code`: one of `AUTH_REQUIRED`, `INSUFFICIENT_SCOPE`, `ACCESS_REQUIRED`, `PROFILE_NOT_FOUND`, `PROFILE_UNAVAILABLE`, `SESSION_NOT_FOUND`, `SELECTION_CONFLICT`, `SELECTION_REQUIRED`, `NOT_FOUND`, `VALIDATION_ERROR`, `RATE_LIMITED`, `UPSTREAM_UNAVAILABLE`, `INTERNAL_ERROR`
+- `message`: what went wrong, such as "The session selection changed (now version 3). Re-read the current state and retry with the new expected_version."
 - `retryable`: `true` for `RATE_LIMITED` and `UPSTREAM_UNAVAILABLE`
 - `retry_after_ms`: present on `RATE_LIMITED`
-- `current_state`: present on `SELECTION_CONFLICT` and `SELECTION_REQUIRED`
+- `current_state`: present on `SELECTION_CONFLICT` and `SELECTION_REQUIRED`. It holds `session_id`, `selected_profile`, `selection_version`, `context_policy`, `state` and `expires_at`
 - `candidates`: present when `update_memory` could not settle on one memory. It holds the start of up to three
 - `request_id`: identifies the call for NjectAI support
 
