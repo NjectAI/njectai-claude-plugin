@@ -12,15 +12,19 @@ Worked examples for the subtler requests. `SKILL.md` holds the rules: these show
 6. Recall something from earlier chats
 7. Improve a prompt, then run it
 8. Save notes
-9. Recording questions
-10. One profile per client
-11. Coding and long tasks
+9. Correct or forget a memory
+10. Build a profile from this conversation
+11. Add to a profile, or fix it
+12. Recording questions
+13. One profile per client
+14. Coding and long tasks
+
 ## 1. Write something in the user's voice
 
 "Write a LinkedIn post about our launch." This is the first NjectAI request of the conversation.
 
 1. `start_context_session` with `{ "client_request_id": (unique to this conversation) }`. Keep `S` and `V`.
-2. `list_context_profiles` with `{ "session_id": S }`. The selected profile is "Brand Voice", a Text profile: it fits.
+2. The result names the selected profile: "Brand Voice". `list_context_profiles` with `{ "session_id": S }` shows that it is a Text profile: it fits.
 3. `get_inject_context` with `{ "input": "LinkedIn post announcing our product launch", "session_id": S, "expected_version": V }`.
 4. Write the post:
    - Open with one line: "Using your Brand Voice profile."
@@ -56,9 +60,9 @@ For "make it shorter" or "more casual", edit with the context you already have. 
 **One clear match.** The session is on "Legal Research" (Search). The user also has "Brand Voice" (Text) and "Thumbnails" (Image), and asks for a sales email.
 
 1. Brand Voice is the only Text profile, so it is the match.
-2. `get_inject_context` with `{ "input": (the request), "session_id": S, "expected_version": V, "profile_id": (Brand Voice) }`. The session stays on Legal Research.
+2. `get_inject_context` with `{ "input": (the request), "session_id": S, "expected_version": V, "profile": "Brand Voice" }`. The session stays on Legal Research.
 3. Write the email, and open with: "Your selected profile is Legal Research, so I used Brand Voice for this email. Want me to switch this chat to it?"
-4. On a yes: `select_context_profile` with Brand Voice and `"update_account_default": false`. Keep the new `V`.
+4. On a yes: `select_context_profile` with `{ "profile": "Brand Voice", "session_id": S, "expected_version": V, "update_account_default": false }`. Keep the new `V`.
 5. For the next writing request in this conversation, use Brand Voice again without asking.
 
 **Several candidates.** The user has "Acme Emails", "Birch Emails" and "Cedar Emails" and asks for "a follow-up email to the client". Ask which client before you fetch anything.
@@ -80,10 +84,10 @@ To keep that policy for the rest of the conversation, call `select_context_profi
 
 "What did I decide about pricing last month?"
 
-1. `search_memory` with `{ "query": "pricing decision", "limit": 10, "session_id": S, "expected_version": V, "profile_id": null }`. Personal memory holds the chats captured from the user's AI tools.
-2. If that misses, try one other phrasing ("price change", the product's name), or the selected profile when a file or a saved note could hold the answer: the same call without `profile_id`.
+1. `search_memory` with `{ "query": "pricing decision", "limit": 10, "session_id": S, "expected_version": V, "profile": null }`. Personal memory holds the chats captured from the user's AI tools.
+2. If that misses, try one other phrasing ("price change", the product's name), or the selected profile when a file or a saved note could hold the answer: the same call without `profile`.
 3. Keep the results whose dates fall in the period the user named. The tool has no date filter.
-4. Report what you found with its date: "On 3 October you settled on annual billing with a monthly option." When memories disagree, lead with the newest and mention the earlier one.
+4. Report what you found with its date: "On 3 October you settled on annual billing with a monthly option." When memories disagree, lead with the newest, mention the earlier one, and offer to correct it.
 5. If nothing turns up after three searches, say so: "I found nothing about that in your NjectAI memory." Mention that memory holds chats from the time the NjectAI extension was added and switched on.
 
 ## 7. Improve a prompt, then run it
@@ -110,7 +114,7 @@ record_episodic_memory
 }
 ```
 
-The note keeps the user's meaning and adds the name and the year that keep it clear later. Confirm with the status: "Saved to your NjectAI memory under Brand Voice: 'The Project Cedar launch moved to 3 December 2026.' It becomes searchable shortly."
+The note keeps the user's meaning and adds the name and the year that keep it clear later. Confirm with the status: "Saved to your NjectAI memory under Brand Voice: 'The Project Cedar launch moved to 3 December 2026.'"
 
 **A passage of yours.** "Save that last paragraph." Send the paragraph word for word with `"role": "assistant"`.
 
@@ -118,19 +122,114 @@ The note keeps the user's meaning and adds the name and the year that keep it cl
 
 **A note that has nothing to do with the selected profile.** The conversation is on a client's profile and the user says "remember that I prefer morning meetings". Leave `session_id` out, so the note goes to personal memory alone, and say so.
 
-**Another profile.** The note goes to the session's selected profile. If the user names a different one, ask whether to switch the conversation to it first, then save.
+**Another profile.** The note goes to the session's selected profile. If the user names a different one, add it there as a memory block: `update_context_profile` with `{ "profile": "Acme Emails", "memories": [{ "content": (the fact) }] }`. The conversation keeps its own profile.
 
 **"Save this whole conversation."** Propose the handful of points worth keeping as a short list, and save the ones the user confirms, each as a `user` event when it restates what they said or decided. If they still want the full conversation, send the messages in order with their roles, 20 events per call, and tell them how much went in.
 
 **Something sensitive.** If it looks like a password, a key, or a card or ID number, say that memory resurfaces in later prompts across their AI tools, and save only after they confirm.
 
-## 9. Recording questions
+## 9. Correct or forget a memory
+
+**A fact that changed.** "That's out of date. We launch on 10 December now."
+
+1. The old date came from a `search_memory` result in the selected profile: "The Project Cedar launch moved to 3 December 2026. Dana runs the launch email." Had it come from anywhere else, search for it first.
+2. Replace it, and carry over the part that still holds:
+
+```text
+update_memory
+{
+  "old_text": "The Project Cedar launch moved to 3 December 2026.",
+  "new_text": "The Project Cedar launch moved to 10 December 2026. Dana runs the launch email.",
+  "session_id": S,
+  "expected_version": V
+}
+```
+
+3. Say what changed: "Corrected in your NjectAI memory: Project Cedar now launches on 10 December 2026."
+
+**Something to forget.** "Forget what I said about the Birch account." Search personal memory for it. When several memories mention Birch, show them in short and ask which ones go. Then make one `update_memory` call for each, with `"new_text": ""` and the same `"profile": null` as the search. Confirm: "Done. Those two no longer come up in search or in your context." Someone who wants the data erased for good finds the steps in the Privacy and data guide on NjectAI's website.
+
+**A wrong interview answer.** "My role is wrong, I'm the CEO now." That is an answer in the profile, so change it there: `update_context_profile` with `{ "profile": "Brand Voice", "answers": { "role": "CEO" } }`.
+
+**You notice the contradiction.** The user writes that the team is twelve people, and the saved context says nine. Work with what they just told you and ask once: "Your NjectAI memory still says nine people. Should I correct it?" Make the call on a yes.
+
+## 10. Build a profile from this conversation
+
+"Make a NjectAI profile from this." The conversation planned a monthly investor update. The user pasted last month's update, described the readers and set a few rules.
+
+1. `list_context_profiles`: nothing for this work yet, and the name "Investor Updates" is open.
+2. The conversation answers everything the profile needs, so there is nothing to ask. Had the field or the purpose been unclear, ask that one thing.
+3. Create it:
+
+```text
+create_context_profile
+{
+  "name": "Investor Updates",
+  "type": "text",
+  "answers": {
+    "goal": "Monthly investor updates",
+    "used_for": "work",
+    "area": "B2B SaaS",
+    "role": "Founder"
+  },
+  "files": [
+    {
+      "name": "November update",
+      "content": (the update the user pasted, whole),
+      "summary": "A past investor update in the user's own words. Shows the structure and the tone."
+    }
+  ],
+  "memories": [
+    { "topic": "audience", "content": "The investor updates go to 14 angel investors who know the product well." },
+    { "topic": "tone", "content": "Investor updates open with the number that got worse, then say what is being done about it." }
+  ]
+}
+```
+
+4. Report, and offer to use it: "Created Investor Updates, a Text profile: 4 answers, 1 file and 2 facts. Want me to use it in this chat?" On a yes, `select_context_profile` with `{ "profile": "Investor Updates", "session_id": S, "expected_version": V, "update_account_default": false }`. Keep the new `V`.
+
+What stayed out: the edits to today's draft, the suggestions of yours the user did not take up, and a remark about one investor's private life.
+
+**"Interview me for a profile."** Ask what that kind of profile needs, in one message. For a Text profile: what it is for, work or personal, the field and their role, what the company does, who reads the result, how it should sound, and a passage they wrote that sounds right. Create the profile from their answers and skip what they leave out.
+
+**Two jobs in one conversation.** Propose a profile for each, by name, with a line on what it would hold. Create them once the user agrees.
+
+**From earlier chats.** "Make a profile from what I've said about Acme." Look in personal memory with a few `search_memory` calls, show the facts you found as a short list, and create the profile with the ones the user keeps.
+
+## 11. Add to a profile, or fix it
+
+"Add the new brand guidelines to my Acme profile, and call it Acme Marketing."
+
+1. `get_context_profile` with `{ "profile": "Acme" }`. It already holds a file named "Brand guidelines 2025".
+2. `update_context_profile` with the profile's current name, the new name and the new file:
+
+```text
+update_context_profile
+{
+  "profile": "Acme",
+  "name": "Acme Marketing",
+  "files": [
+    {
+      "name": "Brand guidelines 2026",
+      "content": (the guidelines the user pasted, whole),
+      "summary": "Acme's brand rules for 2026: voice, words to avoid, colors."
+    }
+  ]
+}
+```
+
+3. Say what changed and what is left for them: "Acme is now called Acme Marketing and has the 2026 guidelines. The 2025 file is still in it. Remove that one on your NjectAI dashboard, so the two don't mix."
+4. Use the new name from here on.
+
+A single fact goes in as a memory block. A fact that replaces an older one is a correction, as in playbook 9.
+
+## 12. Recording questions
 
 **"Is NjectAI recording this chat?"**
 
 `get_memory_capture_settings`, then answer in plain parts:
 
-- Through this connector, nothing from the chat is saved unless they ask you to save a note.
+- Through this connector, nothing from the chat is saved unless they ask for it: a note, a correction or a profile.
 - When you fetch context, search or improve a prompt, the words of that request go to NjectAI to answer it. They stay out of memory.
 - The account's automatic recording setting is on or paused, as the tool says. It covers clients that record automatically through the connector.
 - The NjectAI Chrome extension is separate. If they are in Chrome with the extension signed in and switched on, it saves the chat on the AI sites it supports.
@@ -141,20 +240,21 @@ The note keeps the user's meaning and adds the name and the year that keep it cl
 
 **"Record all my chats from now on."**
 
-Explain that the connector sees only what you send it in a tool call, so other chats are outside its view. This answer needs no tool call, and nothing gets saved. Offer to save specific notes whenever they ask, and point to the Chrome extension for automatic saving on supported sites (the Memory guide in the Docs section)
+Explain that the connector sees only what you send it in a tool call, so other chats are outside its view. This answer needs no tool call, and nothing gets saved. Offer to save specific notes whenever they ask, and point to the Chrome extension for automatic saving on supported sites (the Memory guide in the Docs section).
 
-## 10. One profile per client
+## 13. One profile per client
 
 Agencies and freelancers often keep a profile for each client.
 
 - Name the client's profile every time you start work for that client.
+- For a new client, offer to build the profile from the brief they share (playbook 10).
 - When the user moves to another client, switch profiles before you fetch anything, and fetch fresh context after the switch.
 - Keep `profile_only` on these conversations. Personal memory spans every client.
 - Before you reuse earlier text, check that it was written for the same client.
 - For a one-off question about another client, use a one-call override and leave the conversation's profile alone.
 - When the request does not say which client, ask.
 
-## 11. Coding and long tasks
+## 14. Coding and long tasks
 
 In a code editor or a terminal, NjectAI helps with the parts of the work that speak for the user: project docs in their voice, release notes for their audience, product copy, a pitch.
 

@@ -3,8 +3,9 @@
 NjectAI keeps your context profiles (your business, product, audience, writing
 voice, files and links) and a long-term memory of your work. This plugin brings
 them into Claude. Claude pulls the context a request needs before it writes,
-answers in your voice, improves a prompt with your profile, searches what you
-said in earlier chats, and saves the notes you choose.
+answers in your voice, improves a prompt with your profile, and searches what
+you said in earlier chats. Ask, and it builds a new profile from the chat, adds
+to one you have, saves a note, or corrects a memory that is out of date.
 
 **Another AI model writes improved prompts.** When you ask Claude to improve a
 prompt, NjectAI passes your prompt to Claude Haiku, a model made by Anthropic,
@@ -14,18 +15,29 @@ run through OpenRouter, and that model writes the improved prompt. Details in
 ## What's inside
 
 - **The NjectAI connector**, the remote MCP server at
-  `https://api.nject.ai/api/mcp`. It is the same server as the NjectAI
-  connector in Claude's directory, so you see one set of NjectAI tools.
-- **The `njectai` skill**, which teaches Claude when and how to use those
-  tools: open a context session, choose or switch a profile, pull saved context,
-  search memory, improve a prompt, save a note you pick, and show your profile
-  dashboard.
+  `https://api.nject.ai/api/mcp`. If you already added that address to Claude as
+  a custom connector, it is the same server and the same account.
+- **The `njectai` skill**, which teaches Claude when and how to use its tools:
+  open a context session, choose or switch a profile, pull saved context, search
+  memory, improve a prompt, create or change a profile, save a note you pick,
+  correct or forget a memory, and show your profile dashboard.
+
+## What to ask
+
+- "Write a LinkedIn post about our launch. Use my NjectAI profile."
+- "Make a NjectAI profile from this chat."
+- "Add these brand guidelines to my Acme profile."
+- "What did I decide about pricing last month? Check my NjectAI memory."
+- "That's out of date, we launch on 10 December now. Fix it in NjectAI."
+- "Improve this prompt with my NjectAI profile."
 
 ## Before you start
 
-You need a NjectAI account. Pulling context, searching memory, improving
-prompts and saving notes need an active NjectAI plan. Create profiles at
-[nject.ai](https://nject.ai).
+You need a NjectAI account. Listing and switching profiles and the dashboard
+work on any account. Pulling context, searching memory, improving prompts,
+creating or changing profiles, and saving or correcting memories need an active
+NjectAI plan. You make a profile with a short interview on
+[nject.ai](https://nject.ai), or ask Claude to make one from a chat.
 
 The first time Claude uses a NjectAI tool, Claude asks you to connect: you sign
 in on NjectAI's own page and approve access. You can disconnect at any time in
@@ -40,6 +52,9 @@ server only when it calls a NjectAI tool, and sends what that tool needs:
 - the request it wants context for, or the prompt you asked it to improve;
 - your search words, when it searches your memory;
 - a note, only when you ask Claude to save it, with just the content you chose;
+- a profile's name, answers, files and facts, only when you ask Claude to create
+  or change a profile;
+- the memory you want corrected or forgotten, and its new text;
 - your choice of profile, when you switch.
 
 The server answers with your own profile data, memory and improved prompts.
@@ -62,7 +77,8 @@ writes the improved prompt, and Claude shows it to you.
   model and returns its answer.
 
 The other tools write no new text: they return your own saved profiles, context
-and memory, or save what you choose.
+and memory, or save what you choose. Profiles, notes and corrections are stored
+as Claude sends them.
 
 How NjectAI handles your data: [Privacy Policy](https://nject.ai/privacy-policy)
 and [Terms of Service](https://nject.ai/terms-of-service).
