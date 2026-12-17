@@ -15,8 +15,8 @@ run through OpenRouter, and that model writes the improved prompt. Details in
 ## What's inside
 
 - **The NjectAI connector**, the remote MCP server at
-  `https://api.nject.ai/api/mcp`. If you already added that address to Claude as
-  a custom connector, it is the same server and the same account.
+  `https://api.nject.ai/api/mcp`. It is the same server as the NjectAI
+  connector you may have added to Claude by hand, with the same account.
 - **The `njectai` skill**, which teaches Claude when and how to use its tools:
   open a context session, choose or switch a profile, pull saved context, search
   memory, improve a prompt, create or change a profile, save a note you pick,
@@ -36,8 +36,9 @@ run through OpenRouter, and that model writes the improved prompt. Details in
 You need a NjectAI account. Listing and switching profiles and the dashboard
 work on any account. Pulling context, searching memory, improving prompts,
 creating or changing profiles, and saving or correcting memories need an active
-NjectAI plan. You make a profile with a short interview on
-[nject.ai](https://nject.ai), or ask Claude to make one from a chat.
+NjectAI plan. Ask Claude to make a profile from a chat, or take the short
+interview at
+[nject.ai](https://nject.ai).
 
 The first time Claude uses a NjectAI tool, Claude asks you to connect: you sign
 in on NjectAI's own page and approve access. You can disconnect at any time in

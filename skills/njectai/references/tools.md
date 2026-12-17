@@ -224,12 +224,12 @@ Makes a new profile from what the user told you. Call it when the user asks for 
 | `type` | Yes | `text` for writing, `search` for research, `image` for image prompts |
 | `answers` | Yes | The interview answers, below |
 | `files` | No | Up to 10 documents to keep whole |
-| `files[].name` | Yes | The name the user will see, up to 120 characters |
-| `files[].content` | Yes | The document as Markdown or plain text, up to 100,000 characters |
-| `files[].summary` | No | One or two sentences on what it holds, up to 1,000 characters. Send it: `get_context_profile` shows it, and it helps later requests |
+| `name` in `files` | Yes | The name the user will see, up to 120 characters |
+| `content` in `files` | Yes | The document as Markdown or plain text, up to 100,000 characters |
+| `summary` in `files` | No | One or two sentences on what it holds, up to 1,000 characters. Send it: `get_context_profile` shows it, and it helps later requests |
 | `memories` | No | Up to 50 memory blocks |
-| `memories[].content` | Yes | One fact, preference, decision or rule that makes sense alone, up to 10,000 characters |
-| `memories[].topic` | No | A short tag such as "audience", "tone" or "product", up to 60 characters |
+| `content` in `memories` | Yes | One fact, preference, decision or rule that makes sense alone, up to 10,000 characters |
+| `topic` in `memories` | No | A short tag such as "audience", "tone" or "product", up to 60 characters |
 
 Files and memory blocks together hold at most 300,000 characters per call. Add the rest with `update_context_profile`.
 
@@ -281,10 +281,10 @@ Saves a note to the user's long-term memory. Call it only for content the user e
 | Argument | Required | Notes |
 | --- | --- | --- |
 | `events` | Yes | 1 to 20 items |
-| `events[].role` | Yes | `user` or `assistant`: who originally wrote the content |
-| `events[].content` | Yes | The chosen note or excerpt. Up to 10,000 characters for `user`, 50,000 for `assistant` |
-| `events[].conversation_id` | No | The host's conversation ID, when you know it |
-| `events[].model` | No | The model's name |
+| `role` in `events` | Yes | `user` or `assistant`: who originally wrote the content |
+| `content` in `events` | Yes | The chosen note or excerpt. Up to 10,000 characters for `user`, 50,000 for `assistant` |
+| `conversation_id` in `events` | No | The host's conversation ID, when you know it |
+| `model` in `events` | No | The model's name |
 | `session_id` | No | Tags the note with the session's selected profile, and adds a `user` note to that profile's own memory. Without it, the note goes to personal memory alone |
 | `mode` | Pass it | Always `explicit` for a save the user asked for |
 

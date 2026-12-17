@@ -4,7 +4,6 @@ description: "Work with the user's NjectAI context profiles and long-term memory
 compatibility: "Needs the NjectAI connector that comes with this plugin, connected and signed in, and a NjectAI account. The context, memory, enhance and profile editing tools need an active NjectAI plan."
 metadata:
   author: NjectAI
-  version: "1.1.1"
 ---
 
 # NjectAI
@@ -200,7 +199,7 @@ Sort what they told you:
 
 - **`name`**: the job in one to four words, 40 characters at most, such as "Investor Updates". It has to differ from every name in `list_context_profiles`.
 - **`type`**: `text` for writing, `search` for research, `image` for image prompts.
-- **`answers`**: short interview answers. Every kind needs `goal`. A `text` profile also needs `area` (the field, or the part of life) and `used_for` (`work` or `personal`). `references/tools.md` lists the others. Send only the fields of that kind.
+- **`answers`**: short interview answers. Every kind needs `goal`. A `text` profile also needs `area` (the field, or the part of life) and `used_for` (`work` or `personal`). The tools reference lists the others. Send only the fields of that kind.
 - **`files`**: documents worth keeping whole, as text: a brief, brand guidelines, a passage that shows how the user writes.
 - **`memories`**: one fact, preference, decision or rule per block, worded to make sense alone, with a short `topic` such as "audience" or "tone".
 
