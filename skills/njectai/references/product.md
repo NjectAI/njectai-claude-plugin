@@ -63,7 +63,7 @@ Things worth knowing when you work with profiles:
 - The **active profile** (the account default) is the one the extension uses and the one a new conversation starts from.
 - A profile created before the plan starts is saved and becomes usable when the plan is active. In tool results it shows as `pending_payment`.
 - Ready-made template profiles hold sample content. `template_key` marks them.
-- A profile can be made and changed in two places: on NjectAI's website, and in a conversation through this connector. Deleting a profile, removing files and adding web pages happen on the website.
+- A profile can be made and changed in two places: on NjectAI's website, and in a conversation through this connector. Deleting a profile, removing files and adding links happen on the website.
 
 Guides: Context profiles, and Create a profile, in the Docs section.
 

@@ -195,7 +195,7 @@ Notes on results:
 - The tool has no date filter and no source filter. Put a time frame in the query when it helps, and read `created_at` yourself.
 - `type` labels the kind of memory. `episodic` is something said or saved at a point in time. `semantic` is a standing fact, such as a profile's interview answers.
 - `role` says whose text it is, when known: `user` for the user's words, `assistant` for an AI answer, `external` for a document.
-- A long memory is cut after 800 characters and then ends in "…".
+- A long memory is cut after 800 characters and then ends with an ellipsis.
 - A result does not say which AI tool a chat came from.
 - The default of 5 results suits a precise lookup. Ask for 10 or more when the user wants to recall a topic.
 
@@ -249,7 +249,7 @@ Notes:
 
 - The new profile is not selected. Offer to use it here, then call `select_context_profile`.
 - What you send is stored as it is. No AI model rewrites it.
-- Links to web pages cannot be added through this tool. A link the user mentioned can go into a memory block as a fact. For NjectAI to read the page, they add it in the interview on NjectAI's website.
+- Links cannot be added through this tool. A link the user mentioned can go into a memory block as a fact. For NjectAI to read the page, they add it in the interview on NjectAI's website.
 - The profile is saved before its files and memory blocks. If the call fails halfway and a retry says the name already exists, the profile is there: look at it with `get_context_profile` and add what is missing with `update_context_profile`.
 
 ## update_context_profile
@@ -331,7 +331,7 @@ Returns `status` (`updated` or `forgotten`), `old_memory` (the start of the memo
 
 Notes:
 
-- **The whole memory is replaced**, including the words you did not quote. Write `new_text` to stand alone, with everything that still holds. When a result ends in "…", you see only its start: replacing it drops the rest, so offer to save the right fact as a note instead.
+- **The whole memory is replaced**, including the words you did not quote. Write `new_text` to stand alone, with everything that still holds. When a result ends with an ellipsis, you see only its start: replacing it drops the rest, so offer to save the right fact as a note instead.
 - **The quote has to match one memory.** When several hold it, the call fails with `VALIDATION_ERROR` and lists up to three of them: quote more of the right one. When none holds it, the call fails with `NOT_FOUND` and lists the closest ones.
 - The old memory stops coming up in search and in context. A profile summary written earlier can mention it until NjectAI rebuilds it.
 - Keep a profile's interview out of this tool. It is one memory that begins "Text profile interview", "Image profile interview" or "Search profile interview", and replacing it would hide every answer. Change answers with `update_context_profile`.

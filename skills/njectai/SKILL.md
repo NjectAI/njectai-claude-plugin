@@ -179,7 +179,7 @@ Leave surrounding messages and your own replies out unless the user chose them. 
 Call `update_memory` to correct a saved memory or to forget it.
 
 1. **Find it.** Take it from a search result in this conversation, or call `search_memory` first. When several could be the one they mean, show them and ask.
-2. **Replace it.** `old_text` is an exact quote from that result, long enough to match one memory. `new_text` is the corrected memory. The whole memory that holds your quote is replaced, so make `new_text` complete: it has to stand alone and keep whatever still holds. An empty `new_text` forgets the memory. A result that ends in "…" was cut, and replacing it would drop the part you cannot see: say so, and offer to save the right fact as a note instead.
+2. **Replace it.** `old_text` is an exact quote from that result, long enough to match one memory. `new_text` is the corrected memory. The whole memory that holds your quote is replaced, so make `new_text` complete: it has to stand alone and keep whatever still holds. An empty `new_text` forgets the memory. A result that ends with an ellipsis was cut, and replacing it would drop the part you cannot see: say so, and offer to save the right fact as a note instead.
 3. **Look where you found it.** Send the session with your latest version, and the same `profile` the search used, if it used one (`profile: null` for personal memory).
 
 Two kinds of saved text are changed in the profile itself, with `update_context_profile`:
@@ -217,7 +217,7 @@ If NjectAI answers that the account can hold no more profiles, offer to add this
 
 When a new fact replaces one the profile's memory already holds, correct the old one with `update_memory`. Two versions side by side confuse every later answer.
 
-The tool never removes anything. Removing a file and deleting a profile happen on the dashboard of NjectAI's website, and links to web pages are added in the interview there, when a profile is made. Ready-made template profiles cannot be changed: offer to make one with the user's own details.
+The tool never removes anything. Removing a file and deleting a profile happen on the dashboard of NjectAI's website, and links are added in the interview there, when a profile is made. Ready-made template profiles cannot be changed: offer to make one with the user's own details.
 
 ## Recording, plan and dashboard
 
@@ -262,7 +262,7 @@ When a profile cannot be used, ask. Quietly falling back to another profile or t
 Send the user to NjectAI's website for these, and name the page:
 
 - Delete a profile, remove a file, or add a PDF or another document from their computer: the dashboard
-- Make a profile with the full interview, links to their web pages included: the dashboard
+- Make a profile with the full interview, links included: the dashboard
 - Plan and billing: the Pro page
 - Connecting an AI tool, and this skill: the MCP guide in the Docs section
 - Guides: the Docs section

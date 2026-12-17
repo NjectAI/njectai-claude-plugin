@@ -36,8 +36,7 @@ run through OpenRouter, and that model writes the improved prompt. Details in
 You need a NjectAI account. Listing and switching profiles and the dashboard
 work on any account. Pulling context, searching memory, improving prompts,
 creating or changing profiles, and saving or correcting memories need an active
-NjectAI plan. Ask Claude to make a profile from a chat, or take the short
-interview at
+NjectAI plan. Ask Claude to make a profile from a chat, or create profiles at
 [nject.ai](https://nject.ai).
 
 The first time Claude uses a NjectAI tool, Claude asks you to connect: you sign

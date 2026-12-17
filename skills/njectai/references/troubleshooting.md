@@ -169,7 +169,7 @@ Through the connector you can make profiles, rename them, change their answers, 
 | --- | --- |
 | Delete a profile, or remove a file | The dashboard |
 | Add a file from their computer, such as a PDF or a picture | The dashboard |
-| Have NjectAI read their web pages | The interview, when they make a Text profile for work |
+| Have NjectAI read their links | The interview, when they make a Text profile for work |
 | Start, change or cancel the plan | The Pro page, or the Subscription tab of the dashboard |
 | Erase saved data for good, or delete the account | The Privacy and data guide in the Docs section says how |
 | Add the Chrome extension | The extension guide in the Docs section |
